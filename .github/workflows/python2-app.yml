@@ -15,23 +15,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python 2.7
-      run: |
-        sudo apt update
-        sudo apt install python2 python-pip
-        sudo update-alternatives --install /usr/bin/python python /usr/bin/python2 1
-        sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 2
-        printf '1\n' | sudo update-alternatives --config python
-        cd /usr/bin
-        sudo ln -s /usr/bin/pip2 ./pip
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        python -m pip install --upgrade setuptools
-        pip install -r requirements-dev.txt
-        pip install coveralls
-        pip install -e .
+    - uses: actions/checkout@v4
     - name: Test with mamba
       run: |
-        mamba --enable-coverage
+        docker run --rm -v "$PWD:/work" -w /work python:2.7 bash -lc "
+          python -m pip install --upgrade 'pip<21' 'setuptools<45' &&
+          pip install -r requirements-dev.txt &&
+          pip install coveralls &&
+          pip install -e . &&
+          mamba --enable-coverage
+        "
