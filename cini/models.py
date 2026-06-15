@@ -367,7 +367,7 @@ class CentroTransformador(Base):
             - Móvil = ``M``
         """
         self.tipo = None
-        self.punt_frontera = False
+        self.punt_frontera = False  # Si True, la 5a posició del CINI es '5' (Punt Frontera)
         self.transformadores = []  # Lista de transformadores del CT
 
     @property
