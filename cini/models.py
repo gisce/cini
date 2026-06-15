@@ -367,6 +367,7 @@ class CentroTransformador(Base):
             - Móvil = ``M``
         """
         self.tipo = None
+        self.punt_frontera = False
         self.transformadores = []  # Lista de transformadores del CT
 
     @property
@@ -403,16 +404,19 @@ class CentroTransformador(Base):
         if self.tension_s is not None and self.tension_s < 1:
             c.positions[4] = '5'
 
-        if self.tipo == 'I':
-            c.positions[5] = '1'
-        elif self.tipo == 'C':
-            c.positions[5] = '2'
-        elif self.tipo == 'L':
-            c.positions[5] = '3'
-        elif self.tipo == 'S':
-            c.positions[5] = '4'
-        elif self.tipo == 'M':
-            c.positions[5] = '9'
+        if self.punt_frontera:
+            c.positions[5] = '5'
+        else:
+            if self.tipo == 'I':
+                c.positions[5] = '1'
+            elif self.tipo == 'C':
+                c.positions[5] = '2'
+            elif self.tipo == 'L':
+                c.positions[5] = '3'
+            elif self.tipo == 'S':
+                c.positions[5] = '4'
+            elif self.tipo == 'M':
+                c.positions[5] = '9'
 
         if self.tension is not None:
             if self.tension <= 1:
