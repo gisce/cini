@@ -63,6 +63,12 @@ with description('Calculando el CINI de un Centro transformador'):
                 self.ct.tipo = 'M'
                 cini = self.ct.cini
                 expect(cini[5]).to(equal('9'))
+        with context('si es Punt Frontera'):
+            with it('sobreescriu el tipo i val 5'):
+                self.ct.punt_frontera = True
+                self.ct.tipo = 'I'
+                cini = self.ct.cini
+                expect(cini[5]).to(equal('5'))
 
     with description('la sexta posicion'):
         with before.all:
