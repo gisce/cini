@@ -4,7 +4,7 @@ import setuptools
 
 setuptools.setup(
     name='cini',
-    version='0.7.4',
+    version='0.7.5',
     packages=setuptools.find_packages(),
     url='https://github.com/gisce/cini',
     license='MIT',
