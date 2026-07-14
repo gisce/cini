@@ -11,6 +11,9 @@ on:
 
 jobs:
   build:
+    if: |
+      github.event_name == 'push' ||
+      contains(github.event.pull_request.labels.*.name, 'to be merged')
 
     runs-on: ubuntu-latest
 
